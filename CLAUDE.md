@@ -75,3 +75,10 @@ reference (JPEG MAD <= 2, height maps max|diff| <= 1 px) and prints `[demo] RESU
 Env options: `DEMO_OBJECTS`, `DEMO_DEPTH`, `DEMO_DX`, `DEMO_DY`, `DEMO_DZ` (overriding the
 per-object default loads will not match the references and fails the comparison). No GPU is used.
 Pillow must stay < 9.1 with numpy 1.20 (newer Pillow imports `numpy.typing.NDArray`).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/cmurobotouch__taxim:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/cmurobotouch__taxim:demo osrr/cmurobotouch__taxim:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
