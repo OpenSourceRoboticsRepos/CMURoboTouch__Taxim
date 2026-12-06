@@ -10,17 +10,17 @@ ros: none (optional ROS 1 usb_cam only for real-sensor data collection, not used
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/compare_results.py
 base_image: python:3.8-slim-bullseye
-gpu_required: no
+gpu_required: "no"
 data: bundled (calibration files calibs/, object point clouds data/objects/, reference outputs results/)
 demo: Taxim optical simulation (with shadows) and FEM marker-motion superposition for the bundled square and cylinder6 objects, outputs compared with the repo's reference results
 run_command: docker build --progress=plain -t osrr/cmurobotouch__taxim:demo . && docker run --rm --name osrr_taxim osrr/cmurobotouch__taxim:demo
 result: success
-result_detail: 8 outputs (sim/shadow/compose images + height maps for square, cylinder6) regenerated in ~36 s on CPU; 7 bit-identical to bundled references (MAD 0.00, height max|diff| 0), cylinder6_compose MAD 0.72/255; RESULT: PASS
+result_detail: "8 outputs (sim/shadow/compose images + height maps for square, cylinder6) regenerated in ~36 s on CPU; 7 bit-identical to bundled references (MAD 0.00, height max|diff| 0), cylinder6_compose MAD 0.72/255; RESULT: PASS"
 fixes: pinned Python 3.8 + numpy 1.20.1/scipy 1.6.1/opencv-headless 4.5.3.56 per README; Pillow pinned to 8.4.0 (newer Pillow needs numpy.typing.NDArray); MPLBACKEND=Agg for headless; image tree made world-writable for --user runs; reference marker loads identified per object (square 0/0/1, cylinder6 0.3/0.4/0.5)
 image_size: 1.4 GB
 build_minutes: 1
 work_minutes: 30
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
