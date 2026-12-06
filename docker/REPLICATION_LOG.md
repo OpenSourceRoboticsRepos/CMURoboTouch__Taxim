@@ -96,7 +96,8 @@ patterns once the matching loads were used).
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/CMURoboTouch__Taxim
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/CMURoboTouch__Taxim.git
+cd CMURoboTouch__Taxim
 docker build --progress=plain -t osrr/cmurobotouch__taxim:demo .
 docker run --rm --name osrr_taxim osrr/cmurobotouch__taxim:demo
 # keep outputs on the host
